@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smithicyathus Różkowska, 1980 — Digital Scan Repository & Biometric Review (2026)</title>
+<meta name="description" content="Digital paleontological repository of 601 high-resolution scans (2400 dpi) of the Frasnian rugose coral Smithicyathus Różkowska, 1980 (Phillipsastreidae), with biometric verification (PCA, LDA, CART) and pro/contra taxonomic review.">
+<meta name="author" content="Tomasz Wrzołek">
+<style>
+  :root { --bg: #16181a; --card: #212428; --border: #343a40; --text: #e9ecef; --muted: #adb5bd; --accent: #4dabf7; --gold: #fcc419; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+  .tip { background: #2b3035; color: #dee2e6; font-size: 0.82em; padding: 6px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+  .tip button { background: transparent; border: none; color: #adb5bd; font-size: 1.1em; cursor: pointer; }
+  header { position: sticky; top: 0; z-index: 500; background: rgba(24, 27, 31, 0.97); border-bottom: 1px solid var(--border); padding: 10px 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+  .htop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; max-width: 100%; margin: 0 auto; }
+  h1 { margin: 0; font-size: 1.22em; color: var(--accent); font-weight: 600; }
+  .sub { font-size: 0.84em; color: var(--muted); margin-top: 2px; }
+  .ctrls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .btn { background: #2b3035; color: var(--text); border: 1px solid #495057; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.84em; text-decoration: none; }
+  .btn:hover, .btn.active { background: #1971c2; border-color: var(--accent); color: #fff; }
+  .btn-tab { border-color: #5c7cfa; color: #bac8ff; }
+  .btn-tab.active { background: #3b5bdb; color: #fff; }
+  .sep { width: 1px; height: 20px; background: #495057; margin: 0 4px; }
+  .stats { font-size: 0.85em; color: #74c0fc; font-weight: 500; }
+  main { max-width: 100%; margin: 0 auto; padding: 16px 20px 40px 20px; }
+  .gal { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
+  .card:hover { border-color: var(--accent); }
+  .card.ist { border-color: var(--gold); box-shadow: 0 0 8px rgba(252, 196, 25, 0.25); }
+  .iw { height: 220px; display: flex; align-items: center; justify-content: center; background: #0f1113; position: relative; }
+  .iw img { display: block; max-height: 220px; width: auto; }
+  .bd { position: absolute; top: 5px; left: 5px; background: rgba(20,20,20,0.88); color: var(--gold); border: 1px solid var(--gold); font-size: 0.7em; font-weight: 700; padding: 2px 5px; border-radius: 3px; }
+  .cap { padding: 5px 7px; font-size: 0.77em; background: #25292e; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sp { font-style: italic; color: #74c0fc; font-weight: 600; }
+  .tn { color: var(--gold); font-size: 0.88em; display: block; }
+  .scb { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .sc { width: 39.4px; height: 4px; background: #fff; border: 1px solid #000; }
+  .scl { font-size: 0.78em; color: #adb5bd; margin-top: 2px; }
+  .txt { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 22px 28px; max-width: 1020px; margin: 10px auto; line-height: 1.65; }
+  .txt h2 { color: var(--accent); margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  footer { position: sticky; bottom: 0; z-index: 400; background: rgba(24, 27, 31, 0.97); max-width: 100%; margin: 0; padding: 8px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85em; }
+  #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 1000; flex-direction: column; }
+  .mbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #181a1d; border-bottom: 1px solid #333; font-size: 0.92em; }
+  .mstage { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 15px; }
+  .mstage img { max-width: 96%; max-height: 86vh; cursor: zoom-in; }
+  .mstage img.z { max-width: none; max-height: none; cursor: zoom-out; }
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);background:rgba(30,34,39,0.72);color:#fff;border:1px solid #555;font-size:2.4em;padding:18px 14px;cursor:pointer;border-radius:6px;z-index:1100;user-select:none;transition:0.15s}.nav-arrow:hover{background:#1971c2;border-color:#4dabf7}.nav-prev{left:14px}.nav-next{right:14px}@media (min-width: 1024px) { .mbar { font-size: 2.3em; padding: 14px 24px; } .mbar .btn { font-size: 0.72em; padding: 8px 14px; } }</style>
+</head>
+<body>
+<div class="tip" id="tip">
+  <span><b>Optimal display:</b> Desktop screen in landscape mode (&ge; 1280&times;800 px), 100% browser zoom. Thumbnails rendered at uniform <b>200 dpi</b> scale (bar = 5 mm); click any scan for <b>2400 dpi</b> original (Esc to close).</span>
+  <button onclick="document.getElementById('tip').style.display='none'">X</button>
+</div>
+<header>
+  <div class="htop">
+    <div>
+      <h1><i>Smithicyathus</i> Różkowska, 1980, a phillipsastreid rugose coral (Devonian, Frasnian)</h1>
+      <div class="sub">Digital repository of 601 high-resolution scans (2400 dpi) &amp; biometric review — Tomasz Wrzołek (2026) &middot; Licence CC BY 4.0 &middot; <a href="https://doi.org/10.5281/zenodo.25214970" target="_blank" style="color:#fcc419;text-decoration:none;font-weight:600;">DOI: 10.5281/zenodo.25214970</a></div>
+    </div>
+    <div class="stats" id="cnt">Loading...</div>
+  </div>
+  <div class="ctrls">
+    <button class="btn active" id="btn-ALL" onclick="setSp('ALL', this)">All scans</button>
+    <button class="btn" id="btn-TYPES" onclick="setSp('TYPES', this)" style="border-color:#fcc419;color:#ffe066;">Types</button>
+    <button class="btn" id="btn-cinctus" onclick="setSp('cinctus', this)"><i>S. cinctus</i></button>
+    <button class="btn" id="btn-mcleani" onclick="setSp('mcleani', this)"><i>S. mcleani</i></button>
+    <button class="btn" id="btn-lacunosus" onclick="setSp('lacunosus', this)"><i>S. lacunosus</i></button>
+    <button class="btn" id="btn-smithi" onclick="setSp('smithi', this)"><i>S. smithi</i></button>
+    <button class="btn" id="btn-lubliniensis" onclick="setSp('lubliniensis', this)"><i>S. lubliniensis</i></button>
+    <button class="btn" id="btn-belkovskiense" onclick="setSp('belkovskiense', this)"><i>S. belkovskiense</i></button>
+    <button class="btn" id="btn-CFAFF" onclick="setSp('CFAFF', this)"><i>cf. / aff.</i></button>
+    <div class="sep"></div>
+    <button class="btn btn-tab" onclick="st('pro-en', this)">Review PRO (EN)</button>
+    <button class="btn btn-tab" onclick="st('contra-en', this)">Review CONTRA (EN)</button>
+    <button class="btn btn-tab" onclick="st('pl-all', this)">Wersja Polska (PRO / CONTRA)</button>
+  </div>
+  <div class="ctrls" id="geo-bar" style="margin-top:6px;padding-top:6px;border-top:1px solid #2c3035;">
+    <span style="font-size:0.8em;color:#adb5bd;margin-right:4px;">Region (GEO):</span>
+    <button class="btn active" id="geo-ALL" onclick="setGeo('ALL', this)">All regions</button>
+    <button class="btn" id="geo-07A" onclick="setGeo('07A', this)">Holy Cross Mts – Kielce (07A)</button>
+    <button class="btn" id="geo-07C" onclick="setGeo('07C', this)">Holy Cross Mts – South (07C)</button>
+    <button class="btn" id="geo-07G" onclick="setGeo('07G', this)">Lublin Basin (07G)</button>
+    <button class="btn" id="geo-07N" onclick="setGeo('07N', this)">Moravia (07N)</button>
+    <button class="btn" id="geo-01" onclick="setGeo('01', this)">Western Canada (01)</button>
+    <button class="btn" id="geo-16" onclick="setGeo('16', this)">Siberia (16)</button>
+  </div>
+</header>
+<main>
+  <div class="gal" id="gal"></div>
+  <div class="txt" id="pro-en">
+    <h2>Version PRO: Numerical Verification of <i>Smithicyathus</i> Różkowska, 1980</h2>
+    <p><b>Abstract.</b> Biometric verification of <i>Smithicyathus</i> Różkowska, 1980 on 688 massive and submassive phillipsastreid colonies (153 <i>Smithicyathus</i> specimens vs. 535 comparative colonies across 10 genera) using 19 independent primary parameters (after eliminating redundant <code>TW</code>, <code>TP</code>, <code>D2</code>, <code>CO</code>). Unsupervised PCA, cross-validated LDA (<b>97.7%</b> accuracy), and pruned CART decision trees (<b>96.2%</b> accuracy: <code>L1 &lt;= 0.34 mm</code>, <code>PP &gt;= 0.75</code>, <code>D1 &gt;= 0.25 mm</code>) confirm generic distinctness. North American <i>S. cinctus</i> and <i>S. mcleani</i> separate clearly from the European core, which divides into phaceloid-subcerioid <i>S. lacunosus</i> and astreoid <i>S. smithi</i> connected by pseudocerioid intermediates (<code>MU = 2.5</code>) in the southern Holy Cross Mountains (<code>GEO 07C</code>: Panka, Zgórsko, Kowala).</p>
+  </div>
+  <div class="txt" id="contra-en">
+    <h2>Version CONTRA: Critical Polemic Against Wrzołek (2007) — An Ecophenotypic Continuum?</h2>
+    <p><b>Abstract.</b> Re-interpreting the dataset in the spirit of Wrzołek (2003) highlights that the Canadian type species <i>S. cinctus</i> clusters closer to aphroid <i>Chuanbeiphyllum</i> than to European forms, while short septa (<code>L1</code>) appear convergently in Australian <i>Phillipsastrea</i>. Continuous pseudocerioid intermediates (<code>MU = 2.5</code>) in zone <code>07C</code> suggest that <i>S. smithi</i> represents an astreoid ecophenotype (junior synonym) of <i>S. lacunosus</i>, compounded by optical resolution limits of minute traits (<code>L1</code>) and discrete step scales of colony-averaged parameters.</p>
+  </div>
+  <div class="txt" id="pl-all">
+    <h2><i>Smithicyathus</i> Różkowska, 1980, dewoński (frański) koralowiec czteropromienny z rodziny Phillipsastreidae — dwugłos metodyczny</h2>
+    <p><b>Wersja PRO:</b> Analiza 688 kolonii Phillipsastreidae (w tym 153 okazów <i>Smithicyathus</i>) na 19 niezależnych parametrach potwierdza odrębność rodzaju w PCA, LDA (97,7%) i CART (96,2%), rozdzielając formy północnoamerykanskie (<i>S. cinctus</i>, <i>S. mcleani</i>) od dwubiegunowej grupy europejskiej (<i>S. lacunosus</i> vs <i>S. smithi</i> ze strefą przejściową <code>MU = 2,5</code> w <code>07C</code>: Panka, Zgórsko, Kowala).</p>
+    <p><b>Wersja CONTRA:</b> Nawiązując do ujęcia Wrzołka (2003), kanadyjski gatunek typowy <i>S. cinctus</i> ciąży ku rodzajowi <i>Chuanbeiphyllum</i>, zaś ciągłość zmienności <code>MU</code> w strefie <code>07C</code> przemawia za synonimizacją <i>S. smithi</i> z <i>S. lacunosus</i> jako ekofenotypu astreoidalnego, przy uwzględnieniu ograniczeń rozdzielczości optycznej małych pomiarów (<code>L1</code>).</p>
+  </div>
+</main>
+<footer>
+  <b><i>Smithicyathus</i> Różkowska, 1980, dewoński (frański) koralowiec czteropromienny z rodziny Phillipsastreidae — cyfrowe repozytorium 601 skanów (2400 dpi) i rewizja biometryczna.</b><br>
+  Collections: University of Silesia in Katowice (GIUS), Adam Mickiewicz University in Poznań (UAM), Geological Survey of Canada (GSC). Compiled by Tomasz Wrzołek (2026) &middot; Licence CC BY 4.0 &middot; Full 2400 dpi dataset: <a href="https://doi.org/10.5281/zenodo.25214970" target="_blank" style="color:#4dabf7;">https://doi.org/10.5281/zenodo.25214970</a>
+</footer>
+<style>#mfoot{background:#181a1d;border-top:1px solid #333;padding:8px 20px;font-size:1.15em;line-height:1.4;text-align:center}</style>
+<div id="modal" onclick="if(event.target===this||event.target.className==='mstage')cm()">
+  <div class="mbar">
+    <div id="mi"></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn" onclick="sm(-1)">&lt; Previous</button>
+      <button class="btn" onclick="sm(1)">Next &gt;</button>
+      <button class="btn" onclick="tz()">Zoom 100%</button>
+      <a class="btn" id="dl" href="https://doi.org/10.5281/zenodo.25214970" target="_blank" style="border-color:#fcc419;color:#ffe066;">Zenodo 2400 dpi (DOI)</a>
+      <button class="btn" onclick="cm()" style="background:#c92a2a;border-color:#ff6b6b;">X Close (Esc)</button>
+    </div>
+  </div>
+  <button class="nav-arrow nav-prev" onclick="event.stopPropagation();sm(-1)" title="Previous (Left Arrow)">&lt;</button><button class="nav-arrow nav-next" onclick="event.stopPropagation();sm(1)" title="Next (Right Arrow)">&gt;</button><div class="mstage"><img id="mimg" src="" onclick="tz()"></div><div id="mfoot"></div>
+</div>
+<script src="data.js"></script>
+<script>
+let cl = DATA, ci = 0, curSp = 'ALL', curGeo = 'ALL';
+const totalCol = new Set(DATA.map(x => x.i)).size;
+
+function matchSp(x, m) {
+  if (m === 'ALL') return true;
+  if (m === 'TYPES') return x.tp === 1;
+  if (m === 'CFAFF') return x.cf === 1;
+  return x.s.toLowerCase().includes(m);
+}
+
+['ALL','TYPES','cinctus','mcleani','lacunosus','smithi','lubliniensis','belkovskiense','CFAFF'].forEach(m => {
+  const sub = DATA.filter(x => matchSp(x, m));
+  const cols = new Set(sub.map(x => x.i)).size;
+  const el = document.getElementById('btn-' + m);
+  if (el) el.innerHTML += ' <span style="opacity:0.85;font-size:0.9em;">(' + sub.length + ' / ' + cols + ')</span>';
+});
+
+['ALL','07A','07C','07G','07N','01','16'].forEach(g => {
+  const sub = DATA.filter(x => g === 'ALL' ? true : x.g === g);
+  const cols = new Set(sub.map(x => x.i)).size;
+  const el = document.getElementById('geo-' + g);
+  if (el) el.innerHTML += ' <span style="opacity:0.85;font-size:0.9em;">(' + sub.length + ' / ' + cols + ')</span>';
+});
+
+function st(id, b) {
+  document.querySelectorAll('.ctrls .btn').forEach(x => x.classList.remove('active'));
+  if (b) b.classList.add('active');
+  document.getElementById('gal').style.display = 'none';
+  document.querySelectorAll('.txt').forEach(x => x.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  document.getElementById('cnt').textContent = 'Text view';
+}
+
+function setSp(m, b) {
+  curSp = m;
+  document.querySelectorAll('.ctrls:first-of-type .btn').forEach(x => x.classList.remove('active'));
+  if (b) b.classList.add('active');
+  renderGal();
+}
+
+function setGeo(g, b) {
+  curGeo = g;
+  document.querySelectorAll('#geo-bar .btn').forEach(x => x.classList.remove('active'));
+  if (b) b.classList.add('active');
+  renderGal();
+}
+
+function renderGal() {
+  document.querySelectorAll('.txt').forEach(x => x.style.display = 'none');
+  const gal = document.getElementById('gal'); gal.style.display = 'flex'; gal.innerHTML = '';
+  cl = DATA.filter(x => matchSp(x, curSp) && (curGeo === 'ALL' || x.g === curGeo));
+  const shownCol = new Set(cl.map(x => x.i)).size;
+  cl.forEach((x, i) => {
+    const c = document.createElement('div'); c.className = 'card' + (x.tp ? ' ist' : ''); c.onclick = () => om(i);
+    const bd = x.tp ? '<span class="bd">' + x.b + '</span>' : '';
+    const tn = x.t ? '<span class="tn">' + x.t + '</span>' : '';
+    const locLine = (x.c || x.l) ? '<div style="color:#ced4da;font-size:0.92em;margin-top:2px;">' + [x.c, x.l, x.f2].filter(Boolean).join(' &middot; ') + '</div>' : '';
+    const srcLine = x.r ? '<div style="color:#868e96;font-size:0.88em;">' + x.r + '</div>' : '';
+    const metLine = x.m ? '<div style="color:#63e6be;font-size:0.85em;margin-top:2px;font-family:monospace;">' + x.m + '</div>' : '';
+    c.innerHTML = '<div class="iw">' + bd + '<img loading="lazy" src="thumbs/' + x.f + '"></div><div class="cap"><div><span class="sp">' + x.s + '</span> &middot; ' + x.f.replace('.jpg','') + tn + locLine + srcLine + metLine + '</div><div class="scb"><div class="sc"></div><span class="scl">5 mm</span></div></div>';
+    gal.appendChild(c);
+  });
+  document.getElementById('cnt').textContent = 'Showing: ' + cl.length + ' scans (' + shownCol + ' colonies) / ' + DATA.length + ' scans (' + totalCol + ' colonies)';
+}
+
+function om(i) {
+  ci = i; const x = cl[i], im = document.getElementById('mimg'); im.className = '';
+  im.src = 'thumbs/' + x.f;
+  
+  document.getElementById('mi').innerHTML = '<b>#' + x.i + '</b> &middot; <i>' + x.s + '</i>' + (x.b ? ' <span style="color:#fcc419;">[' + x.b + ']</span>' : '');
+  const details = [x.f, x.c, x.l, x.f2, x.r].filter(Boolean).join(' &middot; ');
+  const metrics = x.m ? '<div style="color:#63e6be;font-family:monospace;font-size:0.95em;margin-top:2px;">' + x.m + '</div>' : '';
+  document.getElementById('mfoot').innerHTML = '<div>' + details + (x.t ? ' <span style="color:#fcc419;">(' + x.t + ')</span>' : '') + '</div>' + metrics;
+  document.getElementById('modal').style.display = 'flex';
+}
+function cm() { document.getElementById('modal').style.display = 'none'; }
+function tz() { document.getElementById('mimg').classList.toggle('z'); }
+function sm(v) { ci = (ci + v + cl.length) % cl.length; om(ci); }
+document.addEventListener('keydown', e => { if (document.getElementById('modal').style.display !== 'flex') return; if (e.key === 'Escape') cm(); if (e.key === 'ArrowRight') sm(1); if (e.key === 'ArrowLeft') sm(-1); });
+renderGal();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
