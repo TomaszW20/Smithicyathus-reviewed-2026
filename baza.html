@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smithicyathus (Rugosa) – Database</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; background: #f8f9fa; color: #212529; }
+    header { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    h1 { margin: 0 0 10px 0; font-size: 1.5rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+    .btn { display: inline-block; padding: 8px 14px; background: #0d6efd; color: #fff; text-decoration: none; border-radius: 5px; font-size: 0.9rem; font-weight: 500; }
+    .btn-secondary { background: #6c757d; }
+    .btn-success { background: #198754; }
+    .btn:hover { opacity: 0.9; }
+    .controls { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+    input[type="text"] { padding: 10px 14px; width: 100%; max-width: 420px; border: 1px solid #ced4da; border-radius: 5px; font-size: 1rem; }
+    #counter { font-weight: 600; color: #495057; }
+    .table-wrapper { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow-x: auto; max-height: 75vh; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; white-space: nowrap; }
+    th, td { border: 1px solid #dee2e6; padding: 6px 10px; text-align: left; }
+    th { background: #e9ecef; position: sticky; top: 0; cursor: pointer; user-select: none; z-index: 2; }
+    th:hover { background: #dde2e6; }
+    tr:nth-child(even) { background: #f8f9fa; }
+    tr:hover { background: #eef4ff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><em>Smithicyathus</em> (Rugosa, Phillipsastreidae, Frasnian) – Specimen Database</h1>
+  <div class="nav-links">
+    <a href="index.html" class="btn">← Back to Gallery (800 dpi)</a>
+    <a href="Smithicyathus_2026_dataset.csv" download class="btn btn-success">Download CSV Dataset</a>
+    <a href="README_Zenodo.txt" target="_blank" class="btn btn-secondary">Metadata / README</a>
+    <a href="https://doi.org" target="_blank" class="btn btn-secondary">Zenodo Archive (2400 dpi)</a>
+  </div>
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search by ID, species, locality, stratigraphy...">
+    <span id="counter">Loading dataset...</span>
+  </div>
+</header>
+
+<div class="table-wrapper">
+  <table id="dataTable">
+    <thead id="tableHead"></thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<script>
+  let headers = [];
+  let rowsData = [];
+  let sortCol = -1;
+  let sortAsc = true;
+
+  function parseCSV(text) {
+    const firstLine = text.split(/\r?\n/)[0] || '';
+    const sep = (firstLine.split(';').length > firstLine.split(',').length) ? ';' :
+                (firstLine.split('\t').length > 1 ? '\t' : ',');
+    const rows = [];
+    let row = [], val = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], next = text[i + 1];
+      if (inQuotes) {
+        if (c === '"' && next === '"') { val += '"'; i++; }
+        else if (c === '"') { inQuotes = false; }
+        else { val += c; }
+      } else {
+        if (c === '"') { inQuotes = true; }
+        else if (c === sep) { row.push(val.trim()); val = ''; }
+        else if (c === '\r' || c === '\n') {
+          if (c === '\r' && next === '\n') i++;
+          row.push(val.trim());
+          if (row.some(cell => cell !== '')) rows.push(row);
+          row = []; val = '';
+        } else { val += c; }
+      }
+    }
+    if (val !== '' || row.length > 0) {
+      row.push(val.trim());
+      if (row.some(cell => cell !== '')) rows.push(row);
+    }
+    return rows;
+  }
+
+  function renderTable(data) {
+    const tbody = document.getElementById('tableBody');
+    const fragment = document.createDocumentFragment();
+    data.forEach(row => {
+      const tr = document.createElement('tr');
+      headers.forEach((_, idx) => {
+        const td = document.createElement('td');
+        td.textContent = row[idx] || '';
+        tr.appendChild(td);
+      });
+      fragment.appendChild(tr);
+    });
+    tbody.innerHTML = '';
+    tbody.appendChild(fragment);
+    document.getElementById('counter').textContent = `Showing ${data.length} of ${rowsData.length} records`;
+  }
+
+  function filterAndSort() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    let filtered = q ? rowsData.filter(r => r.some(cell => (cell || '').toLowerCase().includes(q))) : [...rowsData];
+    if (sortCol >= 0) {
+      filtered.sort((a, b) => {
+        const v1 = a[sortCol] || '', v2 = b[sortCol] || '';
+        const n1 = parseFloat(v1.replace(',', '.')), n2 = parseFloat(v2.replace(',', '.'));
+        if (!isNaN(n1) && !isNaN(n2) && String(n1) === v1.replace(',', '.') && String(n2) === v2.replace(',', '.')) {
+          return sortAsc ? n1 - n2 : n2 - n1;
+        }
+        return sortAsc ? v1.localeCompare(v2) : v2.localeCompare(v1);
+      });
+    }
+    renderTable(filtered);
+  }
+
+  fetch('Smithicyathus_2026_dataset.csv')
+    .then(r => r.text())
+    .then(text => {
+      const parsed = parseCSV(text);
+      if (parsed.length > 0) {
+        headers = parsed[0];
+        rowsData = parsed.slice(1);
+        const trHead = document.createElement('tr');
+        headers.forEach((h, idx) => {
+          const th = document.createElement('th');
+          th.textContent = h + ' ⇅';
+          th.onclick = () => {
+            if (sortCol === idx) sortAsc = !sortAsc;
+            else { sortCol = idx; sortAsc = true; }
+            filterAndSort();
+          };
+          trHead.appendChild(th);
+        });
+        document.getElementById('tableHead').appendChild(trHead);
+        renderTable(rowsData);
+      }
+    })
+    .catch(() => {
+      document.getElementById('counter').textContent = 'Error loading CSV file.';
+    });
+
+  document.getElementById('searchInput').addEventListener('input', filterAndSort);
+</script>
+
+</body>
+</html>
