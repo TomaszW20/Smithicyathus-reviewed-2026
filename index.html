@@ -1,28 +1,5 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-<style>
-  @media (max-width: 900px) {
-    #topBar, #bottomBar {
-      position: static !important;
-      padding: 8px 10px !important;
-      font-size: 0.85rem !important;
-      line-height: 1.35 !important;
-      flex-wrap: wrap !important;
-      height: auto !important;
-    }
-    #topBar h1 {
-      font-size: 1.1rem !important;
-      margin: 0 0 6px 0 !important;
-    }
-    #gallery, main, .grid {
-      margin-top: 0 !important;
-      margin-bottom: 0 !important;
-      padding-top: 8px !important;
-      padding-bottom: 8px !important;
-    }
-  }
-</style>
-
 
 <head>
 <meta charset="UTF-8">
@@ -70,6 +47,29 @@
   .mstage img { max-width: 96%; max-height: 86vh; cursor: zoom-in; }
   .mstage img.z { max-width: none; max-height: none; cursor: zoom-out; }
 .nav-arrow{position:fixed;top:50%;transform:translateY(-50%);background:rgba(30,34,39,0.72);color:#fff;border:1px solid #555;font-size:2.4em;padding:18px 14px;cursor:pointer;border-radius:6px;z-index:1100;user-select:none;transition:0.15s}.nav-arrow:hover{background:#1971c2;border-color:#4dabf7}.nav-prev{left:14px}.nav-next{right:14px}@media (min-width: 1024px) { .mbar { font-size: 2.3em; padding: 14px 24px; } .mbar .btn { font-size: 0.72em; padding: 8px 14px; } }</style>
+<style>
+  @media (max-width: 950px) {
+    html, body {
+      height: auto !important;
+      min-height: 100% !important;
+      overflow-y: auto !important;
+      display: block !important;
+    }
+    #topBar, #bottomBar {
+      position: static !important;
+      height: auto !important;
+      max-height: none !important;
+      padding: 8px 10px !important;
+      font-size: 0.85rem !important;
+    }
+    #gallery, #grid, .gallery, main {
+      height: auto !important;
+      overflow: visible !important;
+      position: static !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 <div class="tip" id="tip">
