@@ -189,7 +189,7 @@ function renderGal() {
 
 function om(i) {
   ci = i; const x = cl[i], im = document.getElementById('mimg'); im.className = '';
-  im.src = 'thumbs/' + x.f;
+  im.src = 'scans/' + x.f;
   
   document.getElementById('mi').innerHTML = '<b>#' + x.i + '</b> &middot; <i>' + x.s + '</i>' + (x.b ? ' <span style="color:#fcc419;">[' + x.b + ']</span>' : '');
   const details = [x.f, x.c, x.l, x.f2, x.r].filter(Boolean).join(' &middot; ');
@@ -205,6 +205,7 @@ renderGal();
 </script>
 </body>
 </html>
+
 
 
 
