@@ -41,4 +41,4 @@ Wrzołek, T. 1993. Variability in the Devonian tetracoral Phillipsastrea lacunos
 Wrzołek, T. 2007. A revision of the Devonian rugose coral genus Smithicyathus Różkowska, 1980. Acta Palaeontologica Polonica, 57 (3): 301-332. 
 
 4. TECHNICAL NOTE 
-Dataset curation, image batch processing, and static web gallery deployment (GitHub Pages) https://github.io/Smithicyathus-reviewed-2026/ were prepared with the technical assistance of Google’s AI assistant (Gemini). 
+Dataset curation, image batch processing, and static web gallery deployment (GitHub Pages) https://tomaszw20.github.io/Smithicyathus-reviewed-2026/ were prepared with the technical assistance of Google’s AI assistant (Gemini). 
