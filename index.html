@@ -98,13 +98,10 @@
     <button class="btn" id="btn-belkovskiense" onclick="setSp('belkovskiense', this)"><i>S. belkovskiense</i></button>
     <button class="btn" id="btn-CFAFF" onclick="setSp('CFAFF', this)"><i>cf. / aff.</i></button>
     <div class="sep"></div>
-    <!--<button class="btn btn-tab" onclick="st('pro-en', this)">Review PRO (EN)</button>
+    <button class="btn btn-tab" onclick="st('pro-en', this)">Review PRO (EN)</button>
     <button class="btn btn-tab" onclick="st('contra-en', this)">Review CONTRA (EN)</button>
-    <button class="btn btn-tab" onclick="st('pl-all', this)">Wersja Polska (PRO / CONTRA)</button>-->
-  <div style="padding: 8px 12px; border-left: 3px solid #666; background-color: rgba(255, 255, 255, 0.06); color: #d0d0d0; font-size: 0.82em; line-height: 1.4; font-style: italic; margin: 12px 0; border-radius: 4px;">
-  <strong style="color: #ffffff;">Work in progress:</strong> The methodological debate (PRO vs. CONTRA) regarding the numerical classification and <em>soft taxonomy</em> of <em>Smithicyathus</em> is currently being revised for scientific and editorial clarity. Please refer to the specimen gallery and raw dataset in the meantime.
-</div>
-  </div>
+    <button class="btn btn-tab" onclick="st('pl-all', this)">Wersja Polska (PRO / CONTRA)</button>
+  
   <div class="ctrls" id="geo-bar" style="margin-top:6px;padding-top:6px;border-top:1px solid #2c3035;">
     <span style="font-size:0.8em;color:#adb5bd;margin-right:4px;">Region (GEO):</span>
     <button class="btn active" id="geo-ALL" onclick="setGeo('ALL', this)">All regions</button>
@@ -118,19 +115,51 @@
 </header>
 <main>
   <div class="gal" id="gal"></div>
+
   <div class="txt" id="pro-en">
-    <h2>Version PRO: Numerical Verification of <i>Smithicyathus</i> Różkowska, 1980</h2>
-    <p><b>Abstract.</b> Biometric verification of <i>Smithicyathus</i> Różkowska, 1980 on 688 massive and submassive phillipsastreid colonies (153 <i>Smithicyathus</i> specimens vs. 535 comparative colonies across 10 genera) using 19 independent primary parameters (after eliminating redundant <code>TW</code>, <code>TP</code>, <code>D2</code>, <code>CO</code>). Unsupervised PCA, cross-validated LDA (<b>97.7%</b> accuracy), and pruned CART decision trees (<b>96.2%</b> accuracy: <code>L1 &lt;= 0.34 mm</code>, <code>PP &gt;= 0.75</code>, <code>D1 &gt;= 0.25 mm</code>) confirm generic distinctness. North American <i>S. cinctus</i> and <i>S. mcleani</i> separate clearly from the European core, which divides into phaceloid-subcerioid <i>S. lacunosus</i> and astreoid <i>S. smithi</i> connected by pseudocerioid intermediates (<code>MU = 2.5</code>) in the southern Holy Cross Mountains (<code>GEO 07C</code>: Panka, Zgórsko, Kowala).</p>
+    <h2>Version PRO: Numerical Verification &amp; Operational Paleophena of <i>Smithicyathus</i> Różkowska, 1980</h2>
+    <p><i>Methodological note: The following point–counterpoint discussion addresses morphometric boundaries and soft taxonomy concepts; it does not constitute a formal nomenclatural act under ICZN (1999, as amended 2012).</i></p>
+    <p><b>Abstract.</b> Biometric verification of <i>Smithicyathus</i> Różkowska, 1980 on 686 published massive and submassive phillipsastreid colonies (153 <i>Smithicyathus</i> specimens vs. 533 comparative colonies across 10 genera; excluding incomplete specimens lacking longitudinal sections in multivariate runs) using 19 independent primary parameters (after eliminating collinear <code>TP</code>, <code>TW</code>, <code>D2</code>, and <code>CO</code>). Unsupervised PCA, cross-validated LDA (<b>97.7%</b> accuracy), and pruned CART decision trees (<b>96.2%</b> accuracy: <code>L1 &lt;= 0.34 mm</code>, <code>PP &gt;= 0.75</code>, <code>D1 &gt;= 0.25 mm</code>) confirm the operational distinctness of the genus, while supporting the exclusion of stratigraphically and morphometrically distant Eifelian homeomorphs (<i>Phillipsastrea emendata</i>, <i>Chuanbeiphyllum russakovi</i>). North American <i>S. cinctus</i> (the type species) and <i>S. mcleani</i> separate clearly by larger corallite and tabularium dimensions from the European core, which divides into phaceloid-subcerioid <i>S. lacunosus</i> and astreoid <i>S. smithi</i>—providing robust operational paleophena (<i>sensu</i> Dzik 1990) for Upper Frasnian biostratigraphy and paleoecology.</p>
+    <h3>Key References</h3>
+    <ul style="font-size: 0.9em; line-height: 1.5;">
+      <li>Dzik, J. 1990. The concept of chronospecies in ammonites. In: G. Pallini et al. (eds.), <i>Atti del Secondo Convegno Internazionale Fossili, Evoluzione, Ambiente, Pergola 1987</i>, 273–289.</li>
+      <li>McLean, R.A. 1994. Frasnian rugose corals of Western Canada Part 3B: the massive Phillipsastreidae—<i>Pachyphyllum</i>, <i>Smithicyathus</i>, <i>Frechastraea</i>. <i>Palaeontographica A</i> 230: 77–96.</li>
+      <li>Pickett, J.W. 1967. Untersuchungen zur Familie Phillipsastreidae (Zoantharia rugosa). <i>Senckenbergiana lethaea</i> 48 (1): 1–89.</li>
+      <li>Różkowska, M. 1953. Pachyphyllinae et <i>Phillipsastraea</i> du Frasnien de Pologne. <i>Palaeontologia Polonica</i> 5: 1–89.</li>
+      <li>Różkowska, M. 1980. Contribution to the Frasnian tetracorals from Poland. <i>Palaeontologia Polonica</i> 40: 3–56.</li>
+      <li>Smith, S. 1945. Upper Devonian corals of the Mackenzie River region, Canada. <i>Geological Society of America, Special Paper</i> 59: 1–126.</li>
+      <li>Wrzołek, T. 1993. Variability in the Devonian tetracoral <i>Phillipsastrea lacunosa</i> (Gürich). <i>Courier Forschungs-Institut Senckenberg</i> 164: 293–300.</li>
+      <li>Wrzołek, T. 2007. A revision of the Devonian rugosan phillipsastreid genus <i>Smithicyathus</i>. <i>Acta Palaeontologica Polonica</i> 52 (3): 609–632.</li>
+      <li>Wrzołek, T. 2011. Soft taxonomy – case of Devonian phillipsastreid rugose corals. <i>Kölner Forum für Geologie und Paläontologie</i> 19: 191–193.</li>
+    </ul>
   </div>
+
   <div class="txt" id="contra-en">
-    <h2>Version CONTRA: Critical Polemic Against Wrzołek (2007) — An Ecophenotypic Continuum?</h2>
-    <p><b>Abstract.</b> Re-interpreting the dataset in the spirit of Wrzołek (2003) highlights that the Canadian type species <i>S. cinctus</i> clusters closer to aphroid <i>Chuanbeiphyllum</i> than to European forms, while short septa (<code>L1</code>) appear convergently in Australian <i>Phillipsastrea</i>. Continuous pseudocerioid intermediates (<code>MU = 2.5</code>) in zone <code>07C</code> suggest that <i>S. smithi</i> represents an astreoid ecophenotype (junior synonym) of <i>S. lacunosus</i>, compounded by optical resolution limits of minute traits (<code>L1</code>) and discrete step scales of colony-averaged parameters.</p>
+    <h2>Version CONTRA: Critical Polemic — Type-Species Paradox &amp; Ecophenotypic Continuum</h2>
+    <p><i>Methodological note: This polemic explores an alternative ecophenotypic hypothesis in the spirit of soft taxonomy (Wrzołek 1993, 2011) and is not intended as a formal taxonomic synonymization under ICZN (1999, as amended 2012).</i></p>
+    <p><b>Abstract.</b> Re-interpreting the 686-colony dataset in the spirit of Wrzołek (1993, 2011) highlights three critical caveats. First, the "type-species paradox": the small Western Canadian sample of the type species <i>S. cinctus</i> (<code>GEO 01</code>, with discontinuous walls and multiple tabularia per wall) clusters closer to aphroid <i>Chuanbeiphyllum</i> than to dense, thick-septate European forms, while short major septa (<code>L1</code>) appear convergently in <i>Phillipsastrea variabilis</i> and Australian phillipsastreids. Second, in the abundant Holy Cross Mountains material (<code>GEO 07A</code>: Panek, Zgórsko; <code>GEO 07C</code>: Kowala), phaceloid <i>S. lacunosus</i> and astreoid <i>S. smithi</i> are linked by continuous pseudocerioid intermediates (<code>MU = 2.5</code>) and intracolony dimorphism, suggesting an ecophenotypic continuum rather than isolated biological species. Third, while minute traits (<code>L1 &lt;= 0.34 mm</code>) are reliably measurable on high-resolution thin-section scans (2400 dpi), diagenetic recrystallization, oblique sections, and literature-derived raster plates introduce measurement noise, and colony-averaged ordinal steps (<code>MU</code>, <code>TB</code>, <code>CA</code>) artificially sharpen cluster boundaries. A graded-certainty compromise is proposed until ~400–500 unpublished comparative specimens (<code>PUB = 3</code>, mainly from the Holy Cross Mts and Harz, including "<i>quasi-smithi</i>" <i>sensu</i> Pickett 1967 closer to <i>Ph. ibergense</i>) are integrated to test intergeneric boundaries.</p>
+    <h3>Key References</h3>
+    <ul style="font-size: 0.9em; line-height: 1.5;">
+      <li>Dzik, J. 1990. The concept of chronospecies in ammonites. In: G. Pallini et al. (eds.), <i>Atti del Secondo Convegno Internazionale Fossili, Evoluzione, Ambiente, Pergola 1987</i>, 273–289.</li>
+      <li>McLean, R.A. 1994. Frasnian rugose corals of Western Canada Part 3B: the massive Phillipsastreidae—<i>Pachyphyllum</i>, <i>Smithicyathus</i>, <i>Frechastraea</i>. <i>Palaeontographica A</i> 230: 77–96.</li>
+      <li>Pickett, J.W. 1967. Untersuchungen zur Familie Phillipsastreidae (Zoantharia rugosa). <i>Senckenbergiana lethaea</i> 48 (1): 1–89.</li>
+      <li>Różkowska, M. 1953. Pachyphyllinae et <i>Phillipsastraea</i> du Frasnien de Pologne. <i>Palaeontologia Polonica</i> 5: 1–89.</li>
+      <li>Różkowska, M. 1980. Contribution to the Frasnian tetracorals from Poland. <i>Palaeontologia Polonica</i> 40: 3–56.</li>
+      <li>Smith, S. 1945. Upper Devonian corals of the Mackenzie River region, Canada. <i>Geological Society of America, Special Paper</i> 59: 1–126.</li>
+      <li>Wrzołek, T. 1993. Variability in the Devonian tetracoral <i>Phillipsastrea lacunosa</i> (Gürich). <i>Courier Forschungs-Institut Senckenberg</i> 164: 293–300.</li>
+      <li>Wrzołek, T. 2007. A revision of the Devonian rugosan phillipsastreid genus <i>Smithicyathus</i>. <i>Acta Palaeontologica Polonica</i> 52 (3): 609–632.</li>
+      <li>Wrzołek, T. 2011. Soft taxonomy – case of Devonian phillipsastreid rugose corals. <i>Kölner Forum für Geologie und Paläontologie</i> 19: 191–193.</li>
+    </ul>
   </div>
+
   <div class="txt" id="pl-all">
-    <h2><i>Smithicyathus</i> Różkowska, 1980, dewoński (frański) koralowiec czteropromienny z rodziny Phillipsastreidae — dwugłos metodyczny</h2>
-    <p><b>Wersja PRO:</b> Analiza 688 kolonii Phillipsastreidae (w tym 153 okazów <i>Smithicyathus</i>) na 19 niezależnych parametrach potwierdza odrębność rodzaju w PCA, LDA (97,7%) i CART (96,2%), rozdzielając formy północnoamerykanskie (<i>S. cinctus</i>, <i>S. mcleani</i>) od dwubiegunowej grupy europejskiej (<i>S. lacunosus</i> vs <i>S. smithi</i> ze strefą przejściową <code>MU = 2,5</code> w <code>07C</code>: Panka, Zgórsko, Kowala).</p>
-    <p><b>Wersja CONTRA:</b> Nawiązując do ujęcia Wrzołka (2003), kanadyjski gatunek typowy <i>S. cinctus</i> ciąży ku rodzajowi <i>Chuanbeiphyllum</i>, zaś ciągłość zmienności <code>MU</code> w strefie <code>07C</code> przemawia za synonimizacją <i>S. smithi</i> z <i>S. lacunosus</i> jako ekofenotypu astreoidalnego, przy uwzględnieniu ograniczeń rozdzielczości optycznej małych pomiarów (<code>L1</code>).</p>
-  </div>
+    <h2><i>Smithicyathus</i> Różkowska, 1980 — dewoński (frański) koralowiec czteropromienny z rodziny Phillipsastreidae: dwugłos metodyczny (PRO i CONTRA)</h2>
+    <p><i>Nota formalna: Poniższy dwugłos ma charakter wyłącznie metodyczny i koncepcyjny (w duchu soft taxonomy); zawarte w nim rozważania nie stanowią formalnych aktów nomenklatorycznych w rozumieniu ICZN (1999, z późn. zm. 2012).</i></p>
+    <p><b>Stanowisko PRO (weryfikacja numeryczna i operacyjne paleofeny):</b> Analiza biometryczna 686 opublikowanych kolonii masywnych i submasywnych Phillipsastreidae (153 okazy <i>Smithicyathus</i> wobec 533 okazów porównawczych z 10 rodzajów, z wykluczeniem kolonii niekompletnych w analizach wielowymiarowych) w oparciu o 19 niezależnych cech pierwotnych (po odrzuceniu współliniowych <code>TP</code>, <code>TW</code>, <code>D2</code> i <code>CO</code>) potwierdza odrębność operacyjną rodzaju. Nienadzorowane PCA, walidowane krzyżowo LDA (<b>97,7%</b> trafności) oraz przycięte drzewa decyzyjne CART (<b>96,2%</b>: <code>L1 &lt;= 0,34 mm</code>, <code>PP &gt;= 0,75</code>, <code>D1 &gt;= 0,25 mm</code>) skutecznie izolują <i>Smithicyathus</i> (przy zasadnym wyłączeniu odległych stratygraficznie i wielkością koralitów eifelskich homeomorfów <i>Phillipsastrea emendata</i> i <i>Chuanbeiphyllum russakovi</i>). Północnoamerykański gatunek typowy <i>S. cinctus</i> wraz z <i>S. mcleani</i> różnią się wyraźnie większymi rozmiarami od europejskiego paleofenu (<i>sensu</i> Dzik 1990), dzielącego się na faceloidalno-subcerioidalny <i>S. lacunosus</i> i astreoidalny <i>S. smithi</i>.</p>
+    <p><b>Stanowisko CONTRA (paradoks gatunku typowego, ciągłość ekofenotypowa i granice wiarygodności pomiaru):</b> Interpretacja w duchu ciągłości morfologicznej i <i>soft taxonomy</i> (Wrzołek 1993, 2011) wskazuje na trzy ograniczenia twardej klasyfikacji: (1) mała próba kanadyjskiego gatunku typowego <i>S. cinctus</i> (<code>GEO 01</code>) wykazuje silne podobieństwo morfometryczne do afroidalnego <i>Chuanbeiphyllum</i>, podczas gdy krótkie septa (<code>L1</code>) pojawiają się konwergentnie m.in. u <i>Phillipsastrea variabilis</i> i form australijskich; (2) w bogatym materiale z Gór Świętokrzyskich (<code>GEO 07A</code>: Panek, Zgórsko; <code>GEO 07C</code>: Kowala) między <i>S. lacunosus</i> a <i>S. smithi</i> istnieje ciągłe spektrum form pośrednich (<code>MU = 2,5</code>) oraz kolonie dymorficzne, przemawiające za zmiennością ekofenotypową jednego plastycznego gatunku; (3) choć drobne cechy (<code>L1 &lt;= 0,34 mm</code>) są dobrze mierzalne na skanach wysokiej rozdzielczości (2400 dpi), to rekrystalizacja diagenetyczna, skośne przekroje i dane z tablic literaturowych wprowadzają szum pomiarowy, a skokowe skale cech porządkowych (<code>MU</code>, <code>TB</code>, <code>CA</code>) sztucznie wyostrzają granice w algorytmach. Do czasu włączenia ~400–500 niepublikowanych okazów porównawczych (<code>PUB = 3</code>, głównie z Gór Świętokrzyskich i Harzu, w tym form „<i>quasi-smithi</i>” <i>sensu</i> Pickett 1967 bliskich <i>Ph. ibergense</i>) proponujemy model otwartej taksonomii o stopniowanej pewności.</p>
+
+  
+  
 </main>
 <footer>
   <b><i>Smithicyathus</i> Różkowska, 1980, dewoński (frański) koralowiec czteropromienny z rodziny Phillipsastreidae — cyfrowe repozytorium 601 skanów (2400 dpi) i rewizja biometryczna.</b><br>
